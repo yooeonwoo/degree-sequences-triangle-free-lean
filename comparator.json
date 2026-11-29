@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SimpleGraph.theorem1",
+    "SimpleGraph.lemma3",
+    "SimpleGraph.lemma4",
+    "SimpleGraph.theorem2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
