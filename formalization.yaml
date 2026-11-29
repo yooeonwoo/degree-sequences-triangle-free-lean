@@ -1,60 +1,91 @@
-version: "v0.4"
+version: v0.4
 project:
-  name: "Degree sequences in triangle-free graphs"
-  description: >-
-    Proves the bipartiteness, minimum-degree and compactness conclusions for
-    multiplicity two, constructs bipartite graphs of multiplicity three with
-    unbounded minimum degree, and embeds every finite connected triangle-free
-    graph into a triangle-free graph of multiplicity exactly three.
-  authors: ["Eonwoo Yoo (yooeonwoo)"]
-  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
-  license: "Apache-2.0"
-
+  name: Degree sequences in triangle-free graphs
+  description: Proves the bipartiteness, minimum-degree and compactness conclusions for multiplicity two,
+    constructs bipartite graphs of multiplicity three with unbounded minimum degree, and embeds every
+    finite connected triangle-free graph into a triangle-free graph of multiplicity exactly three.
+  authors:
+  - Eonwoo Yoo (yooeonwoo)
+  responsible_maintainers:
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C07", "05C35"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C07
+  - 05C35
 sources:
-  - title: "Degree sequences in triangle-free graphs"
-    authors: ["Paul Erdős", "Siemion Fajtlowicz", "William Staton"]
-    id: "doi:10.1016/0012-365X(91)90269-8"
-    type: "paper"
-    location: "https://doi.org/10.1016/0012-365X(91)90269-8"
-    relationship: "formalizes"
-    note: "Discrete Mathematics 92 (1991), 85–88. Theorems 1 and 2 and Lemmas 3 and 4."
-  - title: "Formal Conjectures"
-    authors: ["The Formal Conjectures Authors"]
-    id: "github:google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb"
-    type: "repository"
-    location: "https://github.com/google-deepmind/formal-conjectures/tree/f606af160664c5a10952e9a957b100a1cd45bbeb"
-    relationship: "adapts"
-    note: "Four declaration headers and four definitions come from the paper and SimpleGraph/Degrees modules."
-    license: "Apache-2.0"
-
+- title: Degree sequences in triangle-free graphs
+  authors:
+  - Paul Erdős
+  - Siemion Fajtlowicz
+  - William Staton
+  id: doi:10.1016/0012-365X(91)90269-8
+  type: paper
+  location: https://doi.org/10.1016/0012-365X(91)90269-8
+  relationship: formalizes
+  note: Discrete Mathematics 92 (1991), 85–88. Theorems 1 and 2 and Lemmas 3 and 4.
+- title: Formal Conjectures
+  authors:
+  - The Formal Conjectures Authors
+  id: github:google-deepmind/formal-conjectures@f606af160664c5a10952e9a957b100a1cd45bbeb
+  type: repository
+  location: https://github.com/google-deepmind/formal-conjectures/tree/f606af160664c5a10952e9a957b100a1cd45bbeb
+  relationship: adapts
+  note: Four declaration headers and four definitions come from the paper and SimpleGraph/Degrees modules.
+  license: Apache-2.0
 status:
-  scope: "The four comparator targets have complete proofs in Solution."
+  scope: The four comparator targets have complete proofs in Solution.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gpt-6.2-astra"]
-      framework: "Codex in Orca"
-
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: Codex in Orca
+    tool_setup: Local Lean 4.35.0-rc2 toolchain, Mathlib, Lake Comparator, NanoDa, con-ron, and leanchecker.
+    prompting_notes: Under human maintainer direction (Eonwoo Yoo), the AI coding agent (Codex in Orca
+      (gpt-6.2-astra)) read the cited mathematical sources and pinned upstream statements and drafted
+      the original Lean 4 proof modules, Challenge/Solution packaging, and verification scripts. The human
+      maintainer selected the target problem, supplied the statement specification and originality/standard-axiom
+      constraints, and directed packaging and verification.
+  notes: Proof modules were authored with AI assistance (Codex in Orca (gpt-6.2-astra)) under human maintainer
+    direction and verified mechanically by the Lean 4 kernel, leanchecker, and Palomar Comparator across
+    the Lean, NanoDa, and con-ron kernels.
 fidelity:
-  divergences: >-
-    All statements use the upstream signatures. The final embedding uses a single
-    bipartite graph and disjoint sets of attachment vertices for the original vertices.
-
+  divergences: All statements use the upstream signatures. The final embedding uses a single bipartite
+    graph and disjoint sets of attachment vertices for the original vertices.
 review:
-  status: "self-assessed"
-
+  status: self-assessed
+  reviewers:
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked statement and definition
+    fidelity against the cited sources and pinned upstream declarations, Mathlib-only source originality,
+    zero-sorry completeness outside Challenge.lean, standard axioms only (propext, Classical.choice, Quot.sound),
+    and independent kernel verification via lake build, leanchecker, and Palomar Comparator (Lean, NanoDa,
+    and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "SimpleGraph"
+  namespace: SimpleGraph
   statements:
-    - {source: "Theorem 1", lean: "SimpleGraph.theorem1", module: "Solution", status: "proved"}
-    - {source: "Lemma 3", lean: "SimpleGraph.lemma3", module: "Solution", status: "proved"}
-    - {source: "Lemma 4", lean: "SimpleGraph.lemma4", module: "Solution", status: "proved"}
-    - {source: "Theorem 2", lean: "SimpleGraph.theorem2", module: "Solution", status: "proved"}
+  - source: Theorem 1
+    lean: SimpleGraph.theorem1
+    module: Solution
+    status: proved
+  - source: Lemma 3
+    lean: SimpleGraph.lemma3
+    module: Solution
+    status: proved
+  - source: Lemma 4
+    lean: SimpleGraph.lemma4
+    module: Solution
+    status: proved
+  - source: Theorem 2
+    lean: SimpleGraph.theorem2
+    module: Solution
+    status: proved
